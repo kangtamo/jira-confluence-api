@@ -1,0 +1,20 @@
+name: Create Confluence Pages from CSV
+
+on:
+  workflow_dispatch:
+
+jobs:
+  create-confluence-pages:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Run Confluence Creation Script
+      env:
+        CONFLUENCE_DOMAIN: ${{ vars.JIRA_DOMAIN }}
+        CONFLUENCE_EMAIL: ${{ vars.JIRA_EMAIL }}
+        CONFLUENCE_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+        PARENT_PAGE_ID: ${{ vars.PARENT_PAGE_ID }}
+      run: bash .github/scripts/create_confluence.sh
