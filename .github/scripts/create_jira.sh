@@ -15,7 +15,7 @@ fi
  
 # FIX: Use 'base64 -w 0' (or pass through tr to strip any newlines from the auth string)
 AUTH_HEADER=$(echo -n "$JIRA_EMAIL:$JIRA_API_TOKEN" | base64 | tr -d '\n\r')
-URL="https://$JIRA_DOMAIN/rest/api/2/issue"
+URL="https://$JIRA_DOMAIN/rest/api/3/issue"
  
 count=0
  
