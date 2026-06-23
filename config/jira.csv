@@ -1,0 +1,3 @@
+project,summary,description,type
+CLOUD,First Shell Ticket,Created using curl and bash in GitHub Actions,Story
+CLOUD,Second Shell Ticket,Another ticket created via shell script loop,Story

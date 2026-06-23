@@ -1,0 +1,19 @@
+name: Create Jira Issues from CSV
+ 
+on:
+  workflow_dispatch:
+ 
+jobs:
+  create-jira-issues:
+    runs-on: ubuntu-latest
+ 
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+ 
+    - name: Run Jira Creation Script
+      env:
+        JIRA_DOMAIN: ${{ vars.JIRA_DOMAIN }}
+        JIRA_EMAIL: ${{ vars.JIRA_EMAIL }}
+        JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+      run: bash .github/scripts/create_jira.sh
